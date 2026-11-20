@@ -1,6 +1,13 @@
 {
-  "pack": {
-    "pack_format": 48,
-    "description": "ProjectEF: Avaritia matter singularities"
-  }
+    "pack": {
+        "description": "ProjectEF: Avaritia matter singularities",
+        "min_format": [
+            97,
+            1
+        ],
+        "max_format": [
+            121,
+            0
+        ]
+    }
 }

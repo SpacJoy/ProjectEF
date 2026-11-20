@@ -2,6 +2,14 @@
 
 ProjectEF Neo 的所有重要变更都记录在此。
 
+## [1.4.5] - 2026-11-20
+
+### 修复
+
+- 内置资源包与模组根包的格式版本改为 26.3 的区间写法，不再在资源包和数据包界面显示红色"格式版本不匹配"提示。原本的 `pack_format: 48` 是 1.21.x 的数字写法，26.3 已改用 `min_format` / `max_format`，取值是资源 97.1、数据 121.0 两套独立计数器；现在两个包都声明 `[97, 1]` 到 `[121, 0]`，在客户端资源（97.1）与服务端数据（121.0）两侧都能判为兼容。
+- 同时去掉旧的 `supported_formats`：[34, 48]。该字段在 26.3 仍被解析，但会走"多版本包"校验分支，最小值小于 15 会直接报 `Multi-version packs cannot support minimum version of less than 15`，这也是日志里那两条 `Error reading pack metadata` 的来源之一。
+- datagen 的包元数据生成器改用 `WorldVersion#packVersion(PackType)` 与 `PackFormat`，替代已移除的 `getPackVersion` 与数字构造器，重新生成的根 `pack.mcmeta` 与新格式一致。
+
 ## [1.4.4] - 2026-11-20
 
 ### 新增
