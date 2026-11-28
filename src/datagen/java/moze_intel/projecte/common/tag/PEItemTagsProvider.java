@@ -205,9 +205,10 @@ public class PEItemTagsProvider extends ItemTagsProvider {
 				PEItems.RED_MATTER_HAMMER
 		}, ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE);
 		//The katar is crafted from a red matter sword, axe, shears and hoe, and it also works as a sword (it is in the c:tools/katars and c:tools/shear tags).
+		// Vanilla only reads #minecraft:swords in Player#isSweepAttack, and Punchy picks its sword animations from the same tag, so the katar belongs there too.
 		addTool(PETags.Items.TOOLS_KATARS, new ItemLike[]{
 				PEItems.RED_MATTER_KATAR
-		}, ItemTags.SWORD_ENCHANTABLE, ItemTags.SHARP_WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE);
+		}, ItemTags.SWORDS, ItemTags.SWORD_ENCHANTABLE, ItemTags.SHARP_WEAPON_ENCHANTABLE, ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE);
 		//The morning star is crafted from a red matter hammer, pickaxe and shovel, so it gets the mining enchantments of those.
 		addTool(PETags.Items.TOOLS_MORNING_STARS, new ItemLike[]{
 				PEItems.RED_MATTER_MORNING_STAR
