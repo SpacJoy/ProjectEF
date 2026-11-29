@@ -106,10 +106,24 @@ jobs:
           VER="${TAG#v}"
           PREV_VER="${PREV_TAG#v}"
 
+          # 手写的 release-notes/<版本>.md 优先:那是按「现在能做什么」写的,比机器拼出来的 CHANGELOG 好读。
+          HANDWRITTEN=false
+          for n in "release-notes/${VER}.md" "release-notes/v${VER}.md"; do
+            if [ -f "$n" ]; then
+              cp "$n" changelog-body.md
+              echo "手写发布说明: $n"
+              HANDWRITTEN=true
+              break
+            fi
+          done
+          echo "handwritten=$HANDWRITTEN" >> "$GITHUB_OUTPUT"
+
           # 正文收的是「上一个 tag 之后所有版本」的改动,但不逐版罗列:
           # 同一类小节(多个版本都写过的「新增」「修复」)并到一处,列表项按内容去重,
           # 版本号只在 Release 标题里出现一次。
-          if [ -f CHANGELOG.md ]; then
+          if [ "$HANDWRITTEN" = "true" ]; then
+            echo "changelog-body.md: $(wc -l < changelog-body.md) 行(手写)"
+          elif [ -f CHANGELOG.md ]; then
             awk -v prev="$PREV_VER" '
               function newer(v,   a, b, i) {
                 if (prev == "") return 1
@@ -184,8 +198,11 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 未配置密钥时,回退到 CHANGELOG 累积出来的正文(能直接发布,不含调试头)
-          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+          # 手写稿已经是成品,不再交给 AI 改写;未配置密钥时回退到机器拼出来的正文(能直接发布,不含调试头)
+          if [ "${{ steps.changelog_input.outputs.handwritten }}" = "true" ]; then
+            echo "使用手写发布说明,跳过 AI 改写。"
+            cp changelog-body.md ai-summary.md
+          elif [ -z "${DEEPSEEK_API_KEY:-}" ]; then
             echo "未配置 DEEPSEEK_API_KEY,回退到 CHANGELOG 正文。"
             cp changelog-body.md ai-summary.md
           else
