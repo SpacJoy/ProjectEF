@@ -96,7 +96,7 @@ jobs:
           fi
           echo "主 jar 校验通过: ${{ steps.jar.outputs.main_jar }}"
 
-      - name: 收集更新日志来源(CHANGELOG 当前版本,兜底 git log)
+      - name: 收集更新日志来源(CHANGELOG 合并累积,兜底 git log)
         id: changelog_input
         run: |
           TAG="${{ steps.rel.outputs.tag }}"
@@ -104,36 +104,63 @@ jobs:
           PREV_TAG="$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)"
           echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
           VER="${TAG#v}"
+          PREV_VER="${PREV_TAG#v}"
 
-          # 一个 Release 只讲这一版改了什么:从 CHANGELOG 里抠出当前版本那一节。
+          # 正文收的是「上一个 tag 之后所有版本」的改动,但不逐版罗列:
+          # 同一类小节(多个版本都写过的「新增」「修复」)并到一处,列表项按内容去重,
+          # 版本号只在 Release 标题里出现一次。
           if [ -f CHANGELOG.md ]; then
-            awk -v want="$VER" '
-              /^## \[[0-9]+\.[0-9]+\.[0-9]+\]/ {
-                if (printing) exit
-                ver = $0
-                sub(/^## \[/, "", ver); sub(/\].*/, "", ver)
-                if (ver == want) printing = 1
+            awk -v prev="$PREV_VER" '
+              function newer(v,   a, b, i) {
+                if (prev == "") return 1
+                split(v, a, "."); split(prev, b, ".")
+                for (i = 1; i <= 3; i++) {
+                  if ((a[i] + 0) > (b[i] + 0)) return 1
+                  if ((a[i] + 0) < (b[i] + 0)) return 0
+                }
+                return 0
               }
-              printing { print }
-            ' CHANGELOG.md > changelog-sections.md
+              /^## \[[0-9]+\.[0-9]+\.[0-9]+\]/ {
+                ver = $0; sub(/^## \[/, "", ver); sub(/\].*/, "", ver)
+                keep = newer(ver); sec = ""; next
+              }
+              /^## / { keep = 0; next }
+              !keep { next }
+              /^### / { sec = substr($0, 5); next }
+              /^[[:space:]]*$/ { next }
+              {
+                if (sec == "") next
+                if (!(sec in seen)) { seen[sec] = 1; order[++nsec] = sec }
+                key = sec SUBSEP $0
+                if (key in done) next
+                done[key] = 1
+                item[sec] = item[sec] "\n" $0
+              }
+              END {
+                for (i = 1; i <= nsec; i++) {
+                  print "### " order[i]; print ""
+                  print substr(item[order[i]], 2); print ""
+                }
+              }
+            ' CHANGELOG.md > changelog-body.md
+            echo "changelog-body.md: $(wc -l < changelog-body.md) 行"
           fi
 
-          # changelog-body.md 是能直接发布的正文。
-          # 版本标题降到 ###,这样和 Release 正文顶部不抢层级。
-          if [ -s changelog-sections.md ]; then
-            sed -e 's/^### /#### /' -e 's/^## \[/### [/' changelog-sections.md > changelog-body.md
-          elif [ -n "$PREV_TAG" ]; then
-            {
-              echo "## Commits"
-              echo
-              git log --no-merges -n 200 --pretty=format:'- %s (%h)' "${PREV_TAG}..${TAG}"
-            } > changelog-body.md
-          else
-            {
-              echo "## Commits"
-              echo
-              git log --no-merges -n 200 --pretty=format:'- %s (%h)' "$TAG"
-            } > changelog-body.md
+          # 没有可用章节时退回提交列表。
+          if [ ! -s changelog-body.md ]; then
+            if [ -n "$PREV_TAG" ]; then
+              {
+                echo "## Commits"
+                echo
+                git log --no-merges -n 200 --pretty=format:'- %s (%h)' "${PREV_TAG}..${TAG}"
+              } > changelog-body.md
+            else
+              {
+                echo "## Commits"
+                echo
+                git log --no-merges -n 200 --pretty=format:'- %s (%h)' "$TAG"
+              } > changelog-body.md
+            fi
           fi
 
           {
