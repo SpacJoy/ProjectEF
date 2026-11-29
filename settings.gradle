@@ -10,7 +10,9 @@ pluginManagement {
 }
 
 plugins {
-    id('org.gradle.toolchains.foojay-resolver-convention') version('0.9.0')
+    // 1.0.0 drops the runtime gson dependency that 0.9.0 pulled in (CI could not resolve it)
+    // and is the first line compatible with Gradle 9.x's JvmVendorSpec.
+    id('org.gradle.toolchains.foojay-resolver-convention') version('1.0.0')
 }
 
 rootProject.name = 'ProjectEF'
