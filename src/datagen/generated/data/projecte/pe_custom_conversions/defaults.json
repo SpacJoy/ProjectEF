@@ -2157,6 +2157,486 @@
         "type": "projecte:item",
         "emc_value": 10176,
         "id": "minecraft:bolt_armor_trim_smithing_template"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "minecraft:amethyst_cluster"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:small_amethyst_bud"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:medium_amethyst_bud"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "minecraft:large_amethyst_bud"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 4,
+        "id": "minecraft:resin_clump"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 36,
+        "id": "minecraft:resin_block"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 4,
+        "id": "minecraft:resin_brick"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:resin_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:chiseled_resin_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:resin_brick_slab"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:resin_brick_stairs"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:resin_brick_wall"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "minecraft:creaking_heart"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:bush"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:firefly_bush"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:red_shrub"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:short_dry_grass"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:tall_dry_grass"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 4,
+        "id": "minecraft:wildflowers"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "minecraft:cactus_flower"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 4,
+        "id": "minecraft:pitcher_pod"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:pitcher_plant"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:lilac"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:peony"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:rose_bush"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:sunflower"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:pale_hanging_moss"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:pale_moss_block"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:pale_moss_carpet"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 4,
+        "id": "minecraft:mushroom_stem"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:brown_mushroom_block"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8,
+        "id": "minecraft:red_mushroom_block"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_stone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_cobblestone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_stone_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_mossy_stone_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_cracked_stone_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_chiseled_stone_bricks"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:infested_deepslate"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:cobblestone_slab"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:petrified_oak_slab"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:end_stone_brick_slab"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 6,
+        "id": "minecraft:cyan_stained_glass_pane"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 6,
+        "id": "minecraft:green_stained_glass_pane"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 6,
+        "id": "minecraft:lime_stained_glass_pane"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 6,
+        "id": "minecraft:magenta_stained_glass_pane"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 6,
+        "id": "minecraft:pink_stained_glass_pane"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2,
+        "id": "minecraft:farmland"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 96,
+        "id": "minecraft:bee_nest"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:frogspawn"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "minecraft:sulfur_spike"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 864,
+        "id": "minecraft:axolotl_bucket"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 800,
+        "id": "minecraft:tadpole_bucket"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1024,
+        "id": "minecraft:sulfur_cube_bucket"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:blue_egg"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "minecraft:brown_egg"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "minecraft:music_disc_bounce"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "minecraft:music_disc_lava_chicken"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "minecraft:music_disc_tears"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 512,
+        "id": "minecraft:gilded_blackstone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:abandoned_camp_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:buried_ancient_city_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:buried_mineshaft_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:buried_treasure_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:buried_trial_chambers_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:desert_pyramid_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:desert_village_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:jungle_pyramid_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:ocean_monument_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:plains_village_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:savanna_village_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:snowy_village_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:swamp_hut_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:taiga_village_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:warm_ocean_ruins_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 128,
+        "id": "minecraft:woodland_mansion_map"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 512,
+        "id": "minecraft:trial_key"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "minecraft:ominous_trial_key"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1024,
+        "id": "minecraft:ominous_bottle"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1024,
+        "id": "minecraft:goat_horn"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "minecraft:experience_bottle"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16384,
+        "id": "minecraft:totem_of_undying"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 8192,
+        "id": "minecraft:elytra"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:exposed_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:weathered_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:oxidized_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:waxed_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:waxed_exposed_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:waxed_weathered_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1152,
+        "id": "minecraft:waxed_oxidized_copper_golem_statue"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1024,
+        "id": "minecraft:copper_nautilus_armor"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "minecraft:iron_nautilus_armor"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16384,
+        "id": "minecraft:golden_nautilus_armor"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 65536,
+        "id": "minecraft:diamond_nautilus_armor"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 458752,
+        "id": "minecraft:netherite_nautilus_armor"
       }
     ]
   }
