@@ -96,29 +96,72 @@ jobs:
           fi
           echo "主 jar 校验通过: ${{ steps.jar.outputs.main_jar }}"
 
-      - name: 收集更新日志来源(git log)
+      - name: 收集更新日志来源(CHANGELOG 累积,兜底 git log)
         id: changelog_input
         run: |
           TAG="${{ steps.rel.outputs.tag }}"
           # 上一个 tag(不含当前 tag);首个版本时为空
           PREV_TAG="$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)"
-          if [ -n "$PREV_TAG" ]; then
-            RANGE="${PREV_TAG}..${TAG}"
-          else
-            RANGE="$TAG"
+          echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
+
+          # 中间可能连着发了好几个版本没发 Release,只带最后一节会让玩家漏掉前面的改动,
+          # 所以把 CHANGELOG 里「上一个 tag 之后」的所有版本节按从新到旧全拼进来。
+          if [ -f CHANGELOG.md ]; then
+            if [ -n "$PREV_TAG" ]; then
+              PREV_VER="${PREV_TAG#v}"
+              # 只保留严格大于上一个 tag 的版本节(那个版本已经发布过,不能重复带)
+              awk -v prev="$PREV_VER" '
+                /^## \[[0-9]+\.[0-9]+\.[0-9]+\]/ {
+                  ver = $0
+                  sub(/^## \[/, "", ver); sub(/\].*/, "", ver)
+                  split(ver, a, ".")
+                  split(prev, b, ".")
+                  newer = 0
+                  for (i = 1; i <= 3; i++) {
+                    if ((a[i] + 0) > (b[i] + 0)) { newer = 1; break }
+                    if ((a[i] + 0) < (b[i] + 0)) { break }
+                  }
+                  if (!newer) exit
+                  print
+                  next
+                }
+                { print }
+              ' CHANGELOG.md > changelog-sections.md
+            else
+              grep -v '^<!--' CHANGELOG.md > changelog-sections.md
+            fi
           fi
+
+          # changelog-body.md 是能直接发布的正文(没有 tag 之类的调试头)。
+          # CHANGELOG 抠得出章节就用章节,否则退回上一个 tag 到当前的提交标题。
+          # 版本标题降到 ###,这样和 Release 正文顶部的 "## ProjectEF x.y.z" 不抢层级。
+          if [ -s changelog-sections.md ] && grep -q '^## \[' changelog-sections.md; then
+            sed -e 's/^### /#### /' -e 's/^## \[/### [/' changelog-sections.md > changelog-body.md
+          elif [ -n "$PREV_TAG" ]; then
+            {
+              echo "## Commits"
+              echo
+              git log --no-merges -n 200 --pretty=format:'- %s (%h)' "${PREV_TAG}..${TAG}"
+            } > changelog-body.md
+          else
+            {
+              echo "## Commits"
+              echo
+              git log --no-merges -n 200 --pretty=format:'- %s (%h)' "$TAG"
+            } > changelog-body.md
+          fi
+
           {
             echo "# Changelog source"
             echo
             echo "当前 tag: $TAG"
             if [ -n "$PREV_TAG" ]; then
               echo "上一个 tag: $PREV_TAG"
+              echo "范围: 下面覆盖 ${PREV_TAG} 之后的所有版本"
             fi
             echo
-            echo "## Commits"
-            git log --no-merges -n 200 --pretty=format:'- %s (%h)' "$RANGE"
+            cat changelog-body.md
           } > changelog-source.md
-          echo "previous_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
           echo "---- changelog-source.md ----"
           cat changelog-source.md
 
@@ -130,10 +173,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 未配置密钥时,回退到原始提交列表
+          # 未配置密钥时,回退到 CHANGELOG 累积出来的正文(能直接发布,不含调试头)
           if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
-            echo "未配置 DEEPSEEK_API_KEY,回退到原始提交列表。"
-            cp changelog-source.md ai-summary.md
+            echo "未配置 DEEPSEEK_API_KEY,回退到 CHANGELOG 正文。"
+            cp changelog-body.md ai-summary.md
           else
             node <<'NODE'
           const fs = require('fs');
@@ -145,7 +188,7 @@ jobs:
               {
                 role: 'system',
                 content:
-                  '你是一名发布工程助理。根据给定的 git 提交列表,为 Minecraft(Fabric)模组 ProjectEF 生成简洁、准确的中文发布更新日志。只输出 Markdown;用无序列表按「新增/变更」「修复」「其他」等类别分组,呈现面向用户的主要变更亮点与升级注意事项。不要编造输入中不存在的信息,不要输出安装说明或下载链接。',
+                  '你是一名发布工程助理。输入是 ProjectEF(Minecraft Fabric 模组)的更新素材,可能是按版本分节的中文 CHANGELOG,也可能是 git 提交列表。请把它整理成一份面向玩家的中文发布更新日志,覆盖素材里的**全部版本**(按从新到旧),不要只写最新一版,也不要漏掉中间版本。只输出 Markdown;每个版本用 `### 版本号` 作小标题(日期可附在标题后),版本内用无序列表按「新增」「修复」「其他」等类别分组。不要编造输入中不存在的信息,不要输出安装说明或下载链接。',
               },
               {
                 role: 'user',
