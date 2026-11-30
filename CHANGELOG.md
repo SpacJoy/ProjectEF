@@ -2,6 +2,14 @@
 
 ProjectEF Neo 的所有重要变更都记录在此。
 
+## [1.4.8] - 2026-11-30
+
+### 调整
+
+- 默认关闭 EMC 不合理值日志。大型整合包里映射一次能刷出成百上千条 `EMC Exploit: ...` 警告，把真正的报错淹没，也拖慢日志写入；这个警告本来只是排查漏洞用的诊断信息，不该默认对所有人开。`config/ProjectE/mapping.toml` 的 `logFoundExploits` 默认值改为 `false`，需要排查时在 EMC 管理器里一键打开，或直接改配置文件。
+- 配置还没加载完时（`MappingConfig` 未初始化）不再回落到 `true`，与配置里声明的默认值保持一致，避免启动早期多刷一遍日志。
+- 补充 `configuration.projecte.mapping.log_exploits` 的中文翻译。此前这个配置项在中文界面下直接显示英文原文。
+
 ## [1.4.7] - 2026-11-30
 
 ### 新增

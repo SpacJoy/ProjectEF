@@ -19,7 +19,7 @@ public class SimpleGraphMapper<T, V extends Comparable<V>, A extends IValueArith
 
 	private final V ZERO;
 
-	private static boolean logFoundExploits = true;
+	private static boolean logFoundExploits = false;
 
 	public SimpleGraphMapper(A arithmetic) {
 		super(arithmetic);

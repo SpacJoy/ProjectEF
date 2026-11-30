@@ -49,7 +49,7 @@ public class MappingConfig extends BasePEConfig {
 
 		dumpToFile = CachedBooleanValue.wrap(this, PEConfigTranslations.MAPPING_DUMP_TO_FILE.applyToBuilder(builder).define("dumpToFile", false));
 		usePregenerated = CachedBooleanValue.wrap(this, PEConfigTranslations.MAPPING_PREGENERATED.applyToBuilder(builder).define("usePregenerated", false));
-		logExploits = CachedBooleanValue.wrap(this, PEConfigTranslations.MAPPING_LOG_EXPLOITS.applyToBuilder(builder).define("logFoundExploits", true));
+		logExploits = CachedBooleanValue.wrap(this, PEConfigTranslations.MAPPING_LOG_EXPLOITS.applyToBuilder(builder).define("logFoundExploits", false));
 		enableAvaritiaEMC = CachedBooleanValue.wrap(this, PEConfigTranslations.MAPPING_AVARITIA_EMC.applyToBuilder(builder).define("enableAvaritiaEMC", false));
 
 		PEConfigTranslations.MAPPING_MAPPERS.applyToBuilder(builder).push("mappers");
@@ -86,7 +86,7 @@ public class MappingConfig extends BasePEConfig {
 	}
 
 	public static boolean logExploits() {
-		return INSTANCE == null || INSTANCE.logExploits.get();
+		return INSTANCE != null && INSTANCE.logExploits.get();
 	}
 
 	/**
