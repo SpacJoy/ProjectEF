@@ -28,7 +28,7 @@ public class PEAdvancementsGenerator implements AdvancementGenerator {
 				.display(PEItems.PHILOSOPHERS_STONE,
 						PELang.PROJECTE.translate(),
 						PELang.ADVANCEMENTS_PROJECTE_DESCRIPTION.translate(),
-						Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+						Identifier.withDefaultNamespace("gui/advancements/backgrounds/stone"),
 						AdvancementType.TASK,
 						false,
 						false,
