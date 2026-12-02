@@ -313,11 +313,11 @@ publishing {
                 name.set('ProjectEF')
                 packaging = 'jar'
                 scm {
-                    url.set('https://github.com/wchiway/ProjectEF.git')
+                    url.set('https://github.com/SpacJoy/ProjectEF.git')
                 }
                 issueManagement {
                     system.set('github')
-                    url.set('https://github.com/wchiway/ProjectEF/issues')
+                    url.set('https://github.com/SpacJoy/ProjectEF/issues')
                 }
                 licenses {
                     license {
