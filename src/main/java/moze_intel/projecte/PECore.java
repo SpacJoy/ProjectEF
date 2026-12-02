@@ -100,7 +100,7 @@ import org.slf4j.Logger;
 public class PECore implements ModInitializer {
 
 	public static final String MODID = ProjectEAPI.PROJECTE_MODID;
-	public static final String MODNAME = "ProjectEF";
+	public static final String MODNAME = "ProjectEF Neo +";
 
 	/**
 	 * Legacy configuration directory retained for compatibility with existing installations.

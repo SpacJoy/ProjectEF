@@ -1,8 +1,8 @@
-# ProjectEF Neo — Developer Guide
+# ProjectEF Neo + — Developer Guide
 
 [← Back to README](README.md)
 
-This guide covers building and running ProjectEF Neo from source. For gameplay features, installation, and optional integrations, see the [README](README.md).
+This guide covers building and running ProjectEF Neo + from source. For gameplay features, installation, and optional integrations, see the [README](README.md).
 
 ## Project References
 

@@ -1,6 +1,6 @@
 Please include exact versions and enough detail to reproduce the issue. Do not use "latest" as a version number.
 
-ProjectEF Neo version:
+ProjectEF New version:
 
 Minecraft version:
 

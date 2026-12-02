@@ -11,7 +11,7 @@
 | [Fabric port status](../FABRIC_PORT_PLAN.md) | The single source of truth for porting decisions and remaining work |
 | [Examples](../examples/README.md) | Reference material for custom conversions |
 | [Scripts](../scripts/README.md) | Shared tooling policy and the status of local checks |
-| [Changelog](../CHANGELOG.md) | ProjectEF Neo change history |
+| [Changelog](../CHANGELOG.md) | ProjectEF Neo + change history |
 
 ## Historical material
 

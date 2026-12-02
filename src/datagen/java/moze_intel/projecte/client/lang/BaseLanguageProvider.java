@@ -40,7 +40,7 @@ public abstract class BaseLanguageProvider extends LanguageProvider {
 	}
 
 	private String getConfigSectionTranslationPath(IPEConfig config) {
-		String baseConfigFolder = PECore.MODNAME.toLowerCase(Locale.ROOT);
+		String baseConfigFolder = modid;
 		String fileName = config.getFileName().replaceAll("[^a-zA-Z0-9]+", ".").toLowerCase(Locale.ROOT);
 		return modid + ".configuration.section." + baseConfigFolder + "." + fileName + ".toml";
 	}
