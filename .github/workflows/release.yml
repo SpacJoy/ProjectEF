@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Checkout(dispatch 时检出对应 tag)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # 需要完整历史与全部 tag 来计算上一个 tag 的提交区间
           fetch-depth: 0
@@ -51,13 +51,13 @@ jobs:
       - name: 安装引导 JDK 21
         # 仅用于运行 Gradle 本身;编译工具链要求 vendor=JetBrains,
         # 由 settings.gradle 的 foojay-resolver 在构建时自动下载 JBR 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
       - name: 缓存 Gradle 依赖
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .gradle-home
           key: gradle-${{ runner.os }}-${{ hashFiles('gradle.properties', 'build.gradle', 'settings.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
@@ -297,7 +297,7 @@ jobs:
           cat release-body.md
 
       - name: 上传更新日志构件(便于排查)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.rel.outputs.tag }}-changelog
           path: |
@@ -307,7 +307,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: 创建 GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
           name: ProjectEF ${{ steps.rel.outputs.tag }}
