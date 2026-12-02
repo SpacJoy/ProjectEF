@@ -3,16 +3,19 @@
   "id": "projecte",
   "version": "${version}",
   "name": "ProjectEF Neo +",
-  "description": "ProjectEF Neo + is the Fabric edition of ProjectE, a complete rewrite of EE2 for modern Minecraft versions.",
+  "description": "A Fabric port of ProjectE for Minecraft 26.3.\n\nTurns items into EMC and back again: transmutation tables and tablets, energy collectors, relays, condensers, dark and red matter tools, gem armor, rings, amulets and alchemical bags. Ships an API so add-on mods can register their own EMC values and recipes.",
   "authors": [
-    "Chiway Wang"
+    "Chiway Wang",
+    "Space Joy"
   ],
   "contributors": [
     "SinKillerJ",
     "MaPePeR",
     "williewillus",
     "Lilylicious",
-    "pupnewfster"
+    "pupnewfster",
+    "MozeIntel",
+    "Kolatra"
   ],
   "contact": {
     "homepage": "https://github.com/SpacJoy/ProjectEF-plus",

@@ -46,7 +46,9 @@ public class PELangProvider extends BaseLanguageProvider {
 		// Re:Avaritia renders singularity names as translatable components.
 		add("singularity.projecte.dark_matter", "Dark Matter");
 		add("singularity.projecte.red_matter", "Red Matter");
-		addModInfo(PECore.MODNAME, "A complete rewrite of EE2 for modern Minecraft versions.");
+		addModInfo(PECore.MODNAME, "A Fabric port of ProjectE for Minecraft 26.3.\\n\\nTurns items into EMC and back again: transmutation tables and tablets, "
+				+ "energy collectors, relays, condensers, dark and red matter tools, gem armor, rings, amulets and alchemical bags. "
+				+ "Ships an API so add-on mods can register their own EMC values and recipes.");
 		add(PELang.SECONDS, "%1$s seconds");
 		add(PELang.EVERY_TICK, "%1$s seconds (every tick)");
 		add(PELang.HIGH_ALCHEMIST, "High alchemist %1$s has joined the server");
