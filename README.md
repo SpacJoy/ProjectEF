@@ -67,7 +67,7 @@
 
 **1. 「非卖品」附魔**
 
-新增附魔 `projecte:unsellable`（中文名「非卖品」），带这个附魔的物品无法出售到转换桌，也就在转换桌里换不成 EMC。适合给不想误卖的贵重物品挂上。
+新增附魔 `projecte:unsellable`（中文名「非卖品」），带这个附魔的物品无法出售到转化桌，也就在转化桌里换不成 EMC。适合给不想误卖的贵重物品挂上。
 
 实现位置：`data/projecte/enchantment/unsellable.json` 定义附魔，`utils/impl/SellProxyImpl.java` 做判断，`TransmutationContainer` / `SlotConsume` / `ToolTipEvent` 三处接入。
 
@@ -88,7 +88,7 @@
 - EMC 单位按游戏语言显示（中文为「兆」「京」「垓」等中文数量级，不是 Quintillion 这类英文后缀）
 - EMC 每秒速率显示修正（之前是实际值的两倍）
 - EMC 文字在深色 GUI 背景下可读性修正
-- 奥术转换桌的数量文字不再被物品图标盖住
+- 奥术转化桌的数量文字不再被物品图标盖住
 
 ### 三、暂未移植的部分
 
@@ -102,9 +102,9 @@
 名字里的 **「F」** 代表 **Fabric**。ProjectEF Neo + 完整保留了经典的 **EMC（能量-物质等价）** 玩法：
 
 * 把物品转换成 EMC，并永久记录该物品的价值。
-* 随时通过转换桌或便携式转换桌，把已记录的物品再造出来。
+* 随时通过转化桌或便携式转化桌，把已记录的物品再造出来。
 * 用能量收集器、反物质继电器、能量凝聚器自动生产 EMC。
-* 从哲学之石一路进阶到暗物质 / 红物质工具与宝石护甲。
+* 从贤者之石一路进阶到暗物质 / 红物质工具与宝石护甲。
 
 原有的 ProjectE 配置文件、资源路径、数据包和世界数据在可能的情况下都保持兼容。
 
@@ -113,7 +113,7 @@
 ### EMC 与转换
 
 * 物品与 EMC 双向转换，物品价值永久记录。
-* 转换桌与便携式转换桌。
+* 转化桌与便携式转化桌。
 * EMC 单位可跟随游戏语言，或固定使用中文数量级 / 英文短级差名称；可在 EMC 管理器顶栏切换，设置位于 `config/ProjectE/client.toml` 的 `emcUnit`。
 * 可自定义 EMC 值（`custom_emc.json`、游戏内 EMC 管理器，或命令）。
 * 按 **F8**（可在「控制」里改键）或使用暂停菜单里的 **EMC 管理器**。可按物品名称 / ID 搜索，或直接选中手持物品的基础类型，然后保存、移除或重置它的 EMC。点 **应用** 即可重新计算并同步所有已保存的改动，不需要 `/reload`。
@@ -123,21 +123,21 @@
 
 * 能量收集器（MK1–MK3）
 * 反物质继电器（MK1–MK3）
-* 能量凝聚器（MK1/MK2）
+* 能量凝聚器（本体无编号，另有 MK2）
 * 暗物质台座
 
 ### 装备与实用物品
 
-* 哲学之石 —— 方块转换与世界转化。
+* 贤者之石 —— 方块转换与世界转化。
 * 暗物质与红物质工具，支持可配置的范围挖掘。
 * 暗物质熔炉与红物质熔炉。
-* 炼金袋与永恒密度宝石。
-* 疾风之戒（Swiftwolf's Rending Gale）。
+* 炼金术之袋与以太密度宝石。
+* 疾风戒指（Swiftwolf's Rending Gale）。
 * 完整的宝石护甲能力：夜视、自动上台阶、飞行与战斗效果。
 
 ### Trinkets 集成
 
-饰品槽由 [Trinkets](https://modrinth.com/mod/trinkets) 提供：戒指、护身符、符咒和克莱因之星可以装备到 `hand/ring` 与 `chest/necklace` 槽位。没有装 Trinkets 也能正常运行 —— 饰品会当作普通背包物品使用。
+饰品槽由 [Trinkets](https://modrinth.com/mod/trinkets) 提供：戒指、护身符、符咒和卡莱恩能量之星可以装备到 `hand/ring` 与 `chest/necklace` 槽位。没有装 Trinkets 也能正常运行 —— 饰品会当作普通背包物品使用。
 
 ### 兼容与本地化
 
@@ -156,7 +156,7 @@
 | `/projecte removeemc [物品\|标签]` | 把物品 EMC 设为 0。省略参数时取主手物品 | `projecte.command.remove_emc` |
 | `/projecte resetemc [物品\|标签]` | 删掉自定义 EMC 覆盖，回到配方推导值。省略参数时取主手物品 | `projecte.command.reset_emc` |
 | `/projecte setemc <EMC值> <物品\|标签>` | 设置物品 EMC。**数值在前，物品在后** | `projecte.command.set_emc` |
-| `/projecte showbag <颜色> <玩家\|UUID>` | 把某个炼金袋的内容物掉落到地上。颜色是染料名（`red`、`lime`…） | `projecte.command.show_bag` |
+| `/projecte showbag <颜色> <玩家\|UUID>` | 把某个炼金术之袋的内容物掉落到地上。颜色是染料名（`red`、`lime`…） | `projecte.command.show_bag` |
 | `/projecte emc add <玩家> <数值>` | 增加玩家 EMC | `projecte.command.emc.add` |
 | `/projecte emc remove <玩家> <数值>` | 扣除玩家 EMC | `projecte.command.emc.remove` |
 | `/projecte emc set <玩家> <数值>` | 设置玩家 EMC | `projecte.command.emc.set` |
