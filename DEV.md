@@ -39,7 +39,7 @@ Use Java 21 and the Gradle wrapper included in this repository.
 Clone the repository:
 
 ```bash
-git clone https://github.com/SpacJoy/ProjectEF.git
+git clone https://github.com/SpacJoy/ProjectEF-plus.git
 cd ProjectEF
 ```
 

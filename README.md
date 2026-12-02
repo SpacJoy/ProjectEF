@@ -11,11 +11,11 @@
 <!-- <a href="https://modrinth.com/mod/projectef">
 <img src="https://img.shields.io/modrinth/dt/projectef?logo=modrinth&label=Modrinth%20Downloads&color=00AF5C" alt="Modrinth Downloads">
 </a> -->
-<a href="https://github.com/SpacJoy/ProjectEF/releases">
-<img src="https://img.shields.io/github/v/release/SpacJoy/ProjectEF?logo=github&label=Latest%20Release" alt="Latest Release">
+<a href="https://github.com/SpacJoy/ProjectEF-plus/releases">
+<img src="https://img.shields.io/github/v/release/SpacJoy/ProjectEF-plus?logo=github&label=Latest%20Release" alt="Latest Release">
 </a>
-<a href="https://github.com/SpacJoy/ProjectEF/blob/26.3/LICENSE">
-<img src="https://img.shields.io/github/license/SpacJoy/ProjectEF?label=License" alt="License">
+<a href="https://github.com/SpacJoy/ProjectEF-plus/blob/26.3/LICENSE">
+<img src="https://img.shields.io/github/license/SpacJoy/ProjectEF-plus?label=License" alt="License">
 </a>
 <a href="https://github.com/deepseek-ai/deepseek-harness">
 <img src="https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="powered by dsh">
@@ -25,7 +25,7 @@
 
 ## 快速链接
 
-[最新版本 1.4.8](https://github.com/SpacJoy/ProjectEF/releases/tag/1.4.8) · [完整更新日志](CHANGELOG.md) · [安装说明](#安装) · [命令](#命令) · [配置文件](#配置文件) · [反馈问题](https://github.com/SpacJoy/ProjectEF/issues) · [开发指南](DEV.md)
+[最新版本 1.4.8](https://github.com/SpacJoy/ProjectEF-plus/releases/tag/1.4.8) · [完整更新日志](CHANGELOG.md) · [安装说明](#安装) · [命令](#命令) · [配置文件](#配置文件) · [反馈问题](https://github.com/SpacJoy/ProjectEF-plus/issues) · [开发指南](DEV.md)
 
 ## 版本一览
 
@@ -38,7 +38,7 @@
 
 > **本分支说明（Minecraft 26.3）**
 >
-> 当前分支是 **Minecraft 26.3** 的移植版，由 [SpacJoy](https://github.com/SpacJoy/ProjectEF) 在 [wchiway/ProjectEF](https://github.com/wchiway/ProjectEF) 基础上移植而来。
+> 当前分支是 **Minecraft 26.3** 的移植版，由 [SpacJoy](https://github.com/SpacJoy/ProjectEF-plus) 在 [wchiway/ProjectEF](https://github.com/wchiway/ProjectEF) 基础上移植而来。
 > 1.21.1 主线的玩法与用法仍然适用，差异只在下面列出的部分。
 
 ## 本分支相对上游的改动
@@ -210,7 +210,7 @@
 
 1. 安装 Minecraft 26.3 并装上 Fabric Loader。
 2. 安装对应版本的 Fabric API。
-3. 从[GitHub Releases](https://github.com/SpacJoy/ProjectEF/releases) 下载 ProjectEF Neo +。
+3. 从[GitHub Releases](https://github.com/SpacJoy/ProjectEF-plus/releases) 下载 ProjectEF Neo +。
 4. 把 JAR 放进游戏的 `mods` 文件夹。
 
 ### Releases 里的三个 JAR 分别是什么
@@ -256,7 +256,7 @@ projecte
 
 ## 反馈问题
 
-请[提交 issue](https://github.com/SpacJoy/ProjectEF/issues)，并附上：
+请[提交 issue](https://github.com/SpacJoy/ProjectEF-plus/issues)，并附上：
 
 * ProjectEF Neo + 版本
 * Minecraft 版本

@@ -15,10 +15,10 @@
     "pupnewfster"
   ],
   "contact": {
-    "homepage": "https://github.com/SpacJoy/ProjectEF",
-    "issues": "https://github.com/SpacJoy/ProjectEF/issues",
-    "sources": "https://github.com/SpacJoy/ProjectEF",
-    "updateJsonURL": "https://raw.githubusercontent.com/SpacJoy/ProjectEF/26.3/update.json"
+    "homepage": "https://github.com/SpacJoy/ProjectEF-plus",
+    "issues": "https://github.com/SpacJoy/ProjectEF-plus/issues",
+    "sources": "https://github.com/SpacJoy/ProjectEF-plus",
+    "updateJsonURL": "https://raw.githubusercontent.com/SpacJoy/ProjectEF-plus/26.3/update.json"
   },
   "license": "MIT",
   "icon": "assets/projecte/icon.png",
