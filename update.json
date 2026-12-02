@@ -1,6 +1,6 @@
 {
     "homepage": "https://github.com/SpacJoy/ProjectEF-plus",
-    "latest": "1.4.8",
+    "latest": "1.4.9",
     "1.21.1": {
         "1.1.0": "See https://www.curseforge.com/minecraft/mc-mods/projectef/files for detailed information.",
         "1.2.0": "See https://www.curseforge.com/minecraft/mc-mods/projectef/files for detailed information.",
@@ -21,12 +21,13 @@
         "1.4.5": "The built-in resource and data packs now use 26.3's range-based pack format instead of the 1.21.x number, so they no longer show a red version mismatch warning.",
         "1.4.6": "The red matter katar is now in #minecraft:swords, so animation mods that key off that tag play attack animations for it.",
         "1.4.7": "Added EMC values for 96 vanilla items that had no price and could not be derived from recipes, including resin, copper golem statues, prismarine armor and trial keys.",
-        "1.4.8": "EMC exploit warnings are now off by default; turn them back on with logFoundExploits in mapping.toml or the EMC manager."
+        "1.4.8": "EMC exploit warnings are now off by default; turn them back on with logFoundExploits in mapping.toml or the EMC manager.",
+        "1.4.9": "Fixed the advancement background not rendering on 26.3, and corrected the mod name and description shown in the mod list."
     },
     "promos": {
         "1.21.1-latest": "1.3.3",
         "1.21.1-recommended": "1.3.3",
-        "26.3-latest": "1.4.8",
-        "26.3-recommended": "1.4.8"
+        "26.3-latest": "1.4.9",
+        "26.3-recommended": "1.4.9"
     }
 }

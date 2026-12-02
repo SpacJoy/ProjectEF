@@ -2,13 +2,20 @@
 
 ProjectEF Neo + 的所有重要变更都记录在此。
 
-## [1.4.8] - 2026-11-30
+## [1.4.9] - 2026-12-02
+
+### 修复
+
+- 进度界面的背景图不再空白。26.3 起 `AdvancementDisplay` 的 `background` 收的是资源路径，不再是贴图文件路径；进度根节点还写着 `minecraft:textures/gui/advancements/backgrounds/stone.png`，客户端按新规则去解析就找不到贴图。现在改成 `minecraft:gui/advancements/backgrounds/stone`，生成器与生成产物 `root.json` 两处一起改。
+- 模组列表里显示的名字和描述对齐。中文环境下 `fml.menu.mods.info.displayname.projecte` 一直写着 `ProjectE`，与模组实际名称对不上，现改为 `等价交换Neo+`；描述从一句话扩成完整介绍，中文环境不再回落到英文。
 
 ### 调整
 
 - 默认关闭 EMC 不合理值日志。大型整合包里映射一次能刷出成百上千条 `EMC Exploit: ...` 警告，把真正的报错淹没，也拖慢日志写入；这个警告本来只是排查漏洞用的诊断信息，不该默认对所有人开。`config/ProjectE/mapping.toml` 的 `logFoundExploits` 默认值改为 `false`，需要排查时在 EMC 管理器里一键打开，或直接改配置文件。
 - 配置还没加载完时（`MappingConfig` 未初始化）不再回落到 `true`，与配置里声明的默认值保持一致，避免启动早期多刷一遍日志。
 - 补充 `configuration.projecte.mapping.log_exploits` 的中文翻译。此前这个配置项在中文界面下直接显示英文原文。
+- 模组名改为 `ProjectEF Neo +`（中文 `等价交换Neo+`），`fabric.mod.json` 的作者补上 Space Joy，贡献者补齐 ProjectE 的原始作者。
+- 仓库从 `SpacJoy/ProjectEF` 改名为 `SpacJoy/ProjectEF-plus`，模组内的更新检查地址、`update.json`、`fabric.mod.json` 的 contact 与 `build.gradle` 的 pom 一并跟到新地址。
 
 ## [1.4.7] - 2026-11-30
 

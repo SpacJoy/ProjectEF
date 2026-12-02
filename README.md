@@ -25,13 +25,13 @@
 
 ## 快速链接
 
-[最新版本 1.4.8](https://github.com/SpacJoy/ProjectEF-plus/releases/tag/1.4.8) · [完整更新日志](CHANGELOG.md) · [安装说明](#安装) · [命令](#命令) · [配置文件](#配置文件) · [反馈问题](https://github.com/SpacJoy/ProjectEF-plus/issues) · [开发指南](DEV.md)
+[最新版本 1.4.9](https://github.com/SpacJoy/ProjectEF-plus/releases/tag/1.4.9) · [完整更新日志](CHANGELOG.md) · [安装说明](#安装) · [命令](#命令) · [配置文件](#配置文件) · [反馈问题](https://github.com/SpacJoy/ProjectEF-plus/issues) · [开发指南](DEV.md)
 
 ## 版本一览
 
 | 分支 | Minecraft | 版本 | Fabric Loader | Fabric API | Java | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `26.3` | 26.3 | 1.4.8 | 0.19.5+ | 0.165.0+26.3 | 25 | 当前开发分支 |
+| `26.3` | 26.3 | 1.4.9 | 0.19.5+ | 0.165.0+26.3 | 25 | 当前开发分支 |
 | `mc1.21.1` | 1.21.1 | 1.3.4 | 0.16.9+ | 0.116.14+1.21.1 | 21 | 维护中 |
 
 本 README 描述的是 **`26.3` 分支**，1.21.1 分支的差异见[本分支相对上游的改动](#本分支相对上游的改动)。
@@ -219,9 +219,9 @@
 
 | 文件名 | 说明 |
 | --- | --- |
-| `ProjectEF-26.3-PE1.4.8.jar` | 模组本体，放进 `mods` |
-| `ProjectEF-26.3-PE1.4.8-api.jar` | 只含 `moze_intel.projecte.api` 包，给其他模组当编译期依赖，**玩家不要下载** |
-| `ProjectEF-26.3-PE1.4.8-sources.jar` | 源码包，用于在 IDE 里看实现，**玩家不要下载** |
+| `ProjectEF-26.3-PE1.4.9.jar` | 模组本体，放进 `mods` |
+| `ProjectEF-26.3-PE1.4.9-api.jar` | 只含 `moze_intel.projecte.api` 包，给其他模组当编译期依赖，**玩家不要下载** |
+| `ProjectEF-26.3-PE1.4.9-sources.jar` | 源码包，用于在 IDE 里看实现，**玩家不要下载** |
 
 装两个 jar 到 `mods` 会导致重复加载报错。
 
